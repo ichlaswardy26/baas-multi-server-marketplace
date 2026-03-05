@@ -1,10 +1,10 @@
-# Active Context: Next.js Starter Template
+# Active Context: Discord Marketplace Bot
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ In Development
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+The Discord Marketplace Bot is a fully-automated Discord bot that facilitates digital product sales with a web-based dashboard.
 
 ## Recently Completed
 
@@ -14,65 +14,61 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 - [x] ESLint configuration
 - [x] Memory bank documentation
 - [x] Recipe system for common features
+- [x] Database setup with Drizzle ORM + SQLite
+- [x] Database schema (users, vendors, products, orders, settings, dashboard_users)
+- [x] Dashboard authentication system
+- [x] Dashboard layout with navigation
+- [x] Orders management page and API
+- [x] Products management page and API
+- [x] Vendors management page and API
+- [x] Bot settings configuration page and API
+- [x] Discord bot with commands (!products, !buy, !orders, !help)
+- [x] Manual payment processing workflow
+- [x] Order fulfillment workflow
+- [x] Seed script for default data
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `src/app/dashboard/` | Web dashboard pages | ✅ Complete |
+| `src/app/api/` | API routes | ✅ Complete |
+| `src/db/schema.ts` | Database schema | ✅ Complete |
+| `src/lib/auth.ts` | Authentication utilities | ✅ Complete |
+| `src/lib/marketplace.ts` | Business logic | ✅ Complete |
+| `src/bot/index.ts` | Discord bot | ✅ Complete |
 
 ## Current Focus
 
-The template is ready. Next steps depend on user requirements:
+The bot is ready for testing. Next steps:
+1. Add Discord bot token to environment
+2. Run seed script to create admin user
+3. Test the dashboard and bot integration
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## Quick Start
 
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+### To run the dashboard:
+```bash
+bun dev
+# Access at http://localhost:3000/dashboard
 ```
 
-### To add components:
+### To login to dashboard:
+- Email: admin@marketplace.local
+- Password: admin123
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
+### To start Discord bot:
+Add `DISCORD_BOT_TOKEN` to environment and run:
+```bash
+bun run src/bot/index.ts
 ```
 
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
+### Available Discord Commands:
+- `!products` - Browse available products
+- `!product <id>` - View product details
+- `!buy <id>` - Purchase a product
+- `!orders` - View your orders
+- `!help` - Show help
 
 ## Pending Improvements
 
@@ -85,3 +81,11 @@ export async function GET() {
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| Mar 2026 | Full Discord Marketplace Bot implementation |
+
+## User Flows Implemented
+
+1. **Customer Purchase Flow**: Browse → Select → Buy → Payment Proof → Approval → Delivery
+2. **Vendor Product Management**: Dashboard Login → Products → Create/Edit → Publish
+3. **Order Fulfillment**: Dashboard → Orders → Review Payment Proof → Approve/Reject → Fulfill
+4. **Admin Configuration**: Dashboard → Settings → Configure Bot Behavior

@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-template",
+  "name": "discord-marketplace-bot",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,21 +7,34 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun run src/db/migrate.ts",
+    "db:seed": "bun run src/db/seed.ts"
   },
   "dependencies": {
+    "@kilocode/app-builder-db": "github:Kilo-Org/app-builder-db#main",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "discord.js": "^14.25.1",
+    "drizzle-orm": "^0.45.1",
     "next": "^16.1.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "uuid": "^13.0.0",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.10.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@tailwindcss/postcss": "^4.1.17",
-    "tailwindcss": "^4.1.17",
+    "@types/uuid": "^11.0.0",
+    "drizzle-kit": "^0.31.9",
     "eslint": "^9.39.1",
-    "eslint-config-next": "^16.0.0"
+    "eslint-config-next": "^16.0.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3"
   }
 }
