@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 interface Product {
   id: number;
@@ -124,11 +125,14 @@ export default function ProductsPage() {
         {products.map((product) => (
           <div key={product.id} className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
             {product.imageUrl && (
-              <img
-                src={product.imageUrl}
-                alt={product.name}
-                className="w-full h-40 object-cover"
-              />
+              <div className="relative w-full h-40">
+                <Image
+                  src={product.imageUrl}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
             )}
             <div className="p-4">
               <div className="flex justify-between items-start mb-2">

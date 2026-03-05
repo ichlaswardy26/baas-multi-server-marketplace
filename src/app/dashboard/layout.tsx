@@ -30,28 +30,27 @@ export default function DashboardLayout({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const response = await fetch("/api/auth/session");
+        if (!response.ok) {
+          router.push("/dashboard/login");
+          return;
+        }
+        const data = await response.json();
+        if (!data.authenticated) {
+          router.push("/dashboard/login");
+          return;
+        }
+        setUser(data.user);
+      } catch (error) {
+        router.push("/dashboard/login");
+      } finally {
+        setLoading(false);
+      }
+    };
     checkSession();
-  }, []);
-
-  const checkSession = async () => {
-    try {
-      const response = await fetch("/api/auth/session");
-      if (!response.ok) {
-        router.push("/dashboard/login");
-        return;
-      }
-      const data = await response.json();
-      if (!data.authenticated) {
-        router.push("/dashboard/login");
-        return;
-      }
-      setUser(data.user);
-    } catch (error) {
-      router.push("/dashboard/login");
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [router]);
 
   const handleLogout = async () => {
     try {
